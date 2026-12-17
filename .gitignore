@@ -1,0 +1,7 @@
+node_modules/
+target/
+.env
+.secrets/
+*.local.json
+deployments/*-keys.json
+.DS_Store

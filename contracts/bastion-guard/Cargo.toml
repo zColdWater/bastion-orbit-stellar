@@ -1,0 +1,16 @@
+[package]
+name = "bastion-guard"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bastion Orbit: Soroban Protocol-30 Autonomous Agent Spending-Policy Guard, Multi-Stablecoin Price Guard & ShipBastion Pre-Pay Security Gate"
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }

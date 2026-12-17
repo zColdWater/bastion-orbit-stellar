@@ -1,0 +1,19 @@
+{
+  "name": "bastion-orbit-stellar",
+  "version": "0.1.0",
+  "description": "Bastion Orbit: Soroban Protocol-30 Autonomous Agent Spending-Policy Guard, Multi-Stablecoin (USDC/EURC/USDT0) x402 Settlement & ShipBastion Pre-Pay Security Gate on Stellar",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "deploy:testnet": "node scripts/deploy-and-verify.mjs",
+    "serve": "node src/server.mjs",
+    "demo": "node scripts/demo-e2e.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

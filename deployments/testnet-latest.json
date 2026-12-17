@@ -1,0 +1,127 @@
+{
+  "network": "stellar:testnet",
+  "protocol": "Protocol 30 (soroban-sdk 30.0.0)",
+  "deployedAt": "2026-12-17T05:30:17.381Z",
+  "guardContractId": "CA2KHRBKBZZUZBFOGEPO6YUDFRDI4MV2ONKZ3SBMSYROIYFGHBVVXIYE",
+  "wasmHashHex": "fe67cbcc53af9f5ccb112c7112fe67a8f1c569db9477b42b5a0930bed5b0adbe",
+  "uploadTxHash": "7ad01eac3a99cc68c548bbde7b2e0ff02f33b2afa454141c3bf350992f0b05fb",
+  "deployTxHash": "ba54304454d5bd2fa97502310b5b8bed5fc8284b876718f65c6c1a3fe3dda1ed",
+  "initTxHash": "1ce1e53dc11e18570cc9729783a35c817635009a8c2bc56371d856b0631c3c08",
+  "policyTxHash": "18fe34fecb0c7e4b0ffa84682f79b53778561cedd5992ee6b4391b9596f1382e",
+  "merchantAllowTxHash": "86e46af44d191170467a5d177444dca443f311406041799b54960eb77296903c",
+  "attestationTxHash": "973a383e0207395f2fe1748e1784eaafc05e20720062caa27e547b80068f0fb2",
+  "accounts": {
+    "owner": "GAJJTQ2SMFKEH7KAPTZO623ZCCAWBIU33D7M2CDVPDELWS44WKX3G7ZG",
+    "attestor": "GDGKSJIGBF7D2J3P2MSQAOKSTAVY2ZZPRGCWKNMKWS32AVH4RMFZNHZG",
+    "agent": "GAZM2QCTRK5VJYRFZ4YTAYUQYXOPCFOXXVIPTBSNFCOCWJQXPYF44MCU",
+    "merchant": "GA4SJ56IATX2SSDDNKYFVRVZWUNTF7OVNX4KSANDGUTE3DH6EP4GLHUU",
+    "issuer": "GDIC6CK6XVLTKGQDQUNE5EAH454XSTXJPX5GWCOCSHRKLUB6AYELWKZJ"
+  },
+  "assets": [
+    {
+      "symbol": "USDC",
+      "usdPrice1e7": 10000000,
+      "maxDevBps": 100,
+      "issuer": "GDIC6CK6XVLTKGQDQUNE5EAH454XSTXJPX5GWCOCSHRKLUB6AYELWKZJ",
+      "sacAddress": "CDWUYCZGASNI6YHT3FYYM3NIDDU6ZCJQWU6OZ7MKNFVESK5FCMPRCQCX",
+      "sacDeployTx": "d75c16941da02d94ad34a3d3b6edd4fe3a6533a69bf616e9acca2000505c4cc5"
+    },
+    {
+      "symbol": "EURC",
+      "usdPrice1e7": 10800000,
+      "maxDevBps": 300,
+      "issuer": "GDIC6CK6XVLTKGQDQUNE5EAH454XSTXJPX5GWCOCSHRKLUB6AYELWKZJ",
+      "sacAddress": "CDLW7NS2YXTKDHDRPBGEWBCJHKMSB55WDU6OQ7FUYZTEQOAWJL7KHQYZ",
+      "sacDeployTx": "46d508988f8101d6b8673b5e15763aaf0f12e9716a04222e9359e91a77a9bc9b"
+    },
+    {
+      "symbol": "USDT0",
+      "usdPrice1e7": 10000000,
+      "maxDevBps": 100,
+      "issuer": "GDIC6CK6XVLTKGQDQUNE5EAH454XSTXJPX5GWCOCSHRKLUB6AYELWKZJ",
+      "sacAddress": "CCFACYXUCMDV4ZJ52YPVP7C56TI2PJXQA5GCEQLY633XXOEQFGJUT5UV",
+      "sacDeployTx": "075f4fb05ead726f3b166ec93113e61200c8a58d53ed1a4cc8fca7aeb0726099"
+    }
+  ],
+  "configTxs": [
+    {
+      "symbol": "USDC",
+      "configureTx": "e72474d1298cf57d0f7135758052f41a84aec21e5e78523578dbcdac079842c4",
+      "fundVaultTx": "853a4b54e666d33a73c23d71eaff214bb35dacb9a4c45acfb6af5f1b8b43eefe"
+    },
+    {
+      "symbol": "EURC",
+      "configureTx": "87757f84f4045609ef5db707603923f1caac022710cf5972143051d83d96c03e",
+      "fundVaultTx": "81fd93687b626aaa9dd56a51a0677bab58387d9151675d174f3b06285076b002"
+    },
+    {
+      "symbol": "USDT0",
+      "configureTx": "5a1c5f55fe1cb169d0b79d9d93403ea3433b4f21105bfe97933ba93003cd81b7",
+      "fundVaultTx": "9429b703bcb627739013e244f4af7d487c69af7207cce8b01a6352c0ff2da1e0"
+    }
+  ],
+  "shipBastionSample": {
+    "domain": "shipbastion.com",
+    "domainHashHex": "8a61ffd607708b570b0457711f57562b2dcf7682ef576a237700332b06331942",
+    "effectiveScore": 95,
+    "grade": "B",
+    "criticals": 0
+  },
+  "settlements": [
+    {
+      "symbol": "USDC",
+      "sacAddress": "CDWUYCZGASNI6YHT3FYYM3NIDDU6ZCJQWU6OZ7MKNFVESK5FCMPRCQCX",
+      "amount": "500000",
+      "usdValue1e7": "500000",
+      "paymentIdHex": "5646ff7b9dc24ee0cfb48945d376597a0594e33f9916396b6e2c0e2cb39a188f",
+      "txHash": "72abe226f2dd2fea65b0e6a977070bede229760c2e2a628a002ecad5c936db88",
+      "ledger": 6292350
+    },
+    {
+      "symbol": "EURC",
+      "sacAddress": "CDLW7NS2YXTKDHDRPBGEWBCJHKMSB55WDU6OQ7FUYZTEQOAWJL7KHQYZ",
+      "amount": "500000",
+      "usdValue1e7": "540000",
+      "paymentIdHex": "fa152afc8cc32c8ae35378ef3b3f24c80fdb3d909ec57bc0762ec1f519e91959",
+      "txHash": "fdbae0f18da1e54993b82868639a4c44f00397a95023e216a82711d62601710c",
+      "ledger": 6292351
+    },
+    {
+      "symbol": "USDT0",
+      "sacAddress": "CCFACYXUCMDV4ZJ52YPVP7C56TI2PJXQA5GCEQLY633XXOEQFGJUT5UV",
+      "amount": "500000",
+      "usdValue1e7": "500000",
+      "paymentIdHex": "c0eea0164abe2407e6a967b36285a4e8bedace5c2c132c5fa6ee728d7126da31",
+      "txHash": "2d9ea9c5b2d6a1136a340094972733ef6bf47bd8523e4b08631928b80b6a67b7",
+      "ledger": 6292352
+    }
+  ],
+  "negativeChecks": [
+    {
+      "label": "ExceedsPerCallCap ($0.50 > $0.25)",
+      "rejected": true,
+      "error": "Simulation error on settle_x402: HostError: Error(Contract, #9)"
+    },
+    {
+      "label": "AttestationMissing (unattested evil.example)",
+      "rejected": true,
+      "error": "Simulation error on settle_x402: HostError: Error(Contract, #11)"
+    },
+    {
+      "label": "AlreadySettled (replayed paymentId)",
+      "rejected": true,
+      "error": "Simulation error on settle_x402: HostError: Error(Contract, #15)"
+    }
+  ],
+  "onChainStats": {
+    "total_settlements": 3,
+    "total_volume_usd7": "1540000"
+  },
+  "agentPolicySnapshot": {
+    "max_per_call_usd7": "2500000",
+    "daily_limit_usd7": "20000000",
+    "spent_today_usd7": "1540000",
+    "min_security_score": 70,
+    "active": true
+  }
+}
