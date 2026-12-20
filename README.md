@@ -2,6 +2,10 @@
 
 Built for **Stellar Hacks: Full Orbit** on Stellar Protocol 30 (`soroban-sdk 30.0.0`, `stellar-cli 30.0.1`, `@stellar/stellar-sdk 17.5.0`, Node `>=22`).
 
+> **Live Interactive Testnet Explorer & x402 Verifier Console (GitHub Pages):**  
+> **[https://zcoldwater.github.io/bastion-orbit-stellar/](https://zcoldwater.github.io/bastion-orbit-stellar/)**  
+> Verify live Soroban Protocol-30 contract state directly in your browser (zero-dependency `getLedgerEntries` XDR decoder), live Horizon verification of all **8 core Testnet receipts** (plus 8 setup txs), live Merchant `USDC`/`EURC`/`USDT0` SAC balances, interactive Pre-Pay Security Gate & `settle_x402` policy simulator (`api.shipbastion.com/v1/quick-score` + `#1–#19` contract error trace), and 3-layer architecture walkthrough — no wallet or local install required.
+
 ## What It Does & Who It Is For
 
 Autonomous AI agents calling paid HTTP `402` (`x402`) APIs need hard on-chain financial and security guardrails. **Bastion Orbit** protects agent treasuries and merchants across three layers:
@@ -63,7 +67,7 @@ Deployment artifact: [`deployments/testnet-latest.json`](./deployments/testnet-l
 # Smart contract unit & invariant tests (4 tests)
 cargo test
 
-# JS oracle, x402 header, and server verification tests (5 tests)
+# JS oracle, x402 header, server verification & browser XDR decoder tests (9 tests)
 npm install
 npm test
 ```

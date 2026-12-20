@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bastion Orbit — Stellar Protocol-30 Testnet Explorer &amp; x402 Verifier Console</title>
+  <meta name="description" content="Live Stellar Protocol-30 Soroban Testnet Explorer &amp; Verifier Console for Bastion Orbit: autonomous AI agent spending-policy guard, multi-stablecoin (USDC/EURC/USDT0) x402 settlement, and ShipBastion pre-pay security attestations." />
+  <meta property="og:title" content="Bastion Orbit — Stellar Protocol-30 x402 Agent Policy Guard" />
+  <meta property="og:description" content="Verify live Soroban Protocol-30 contract state, all 8 verified Testnet receipts, multi-stablecoin SAC balances, and pre-pay security gates directly in-browser." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark">BO</div>
+        <div>
+          <h1>
+            Bastion Orbit
+            <span class="pill pill-cyan">Stellar Protocol 30</span>
+            <span class="pill pill-ok" id="rpc-status-badge"><span class="dot"></span>Connecting…</span>
+          </h1>
+          <div class="brand-sub">Soroban Autonomous Agent Spending-Policy Guard · Multi-Stablecoin (USDC / EURC / USDT0) x402 Settlement · ShipBastion Pre-Pay Security Gate</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button class="btn" id="refresh-rpc-btn" type="button">Refresh Live RPC</button>
+        <a class="btn-ghost" href="https://lab.stellar.org/smart-contracts/contract-explorer?network=testnet&amp;contractId=CA2KHRBKBZZUZBFOGEPO6YUDFRDI4MV2ONKZ3SBMSYROIYFGHBVVXIYE" target="_blank" rel="noopener">Stellar Lab Contract ↗</a>
+        <a class="btn-ghost" href="https://github.com/zColdWater/bastion-orbit-stellar" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-label="Live Testnet Connection Metadata">
+      <div class="status-meta">
+        <span>Network: <strong>stellar:testnet</strong></span>
+        <span>Latest Ledger: <strong id="latest-ledger">—</strong></span>
+        <span>Contract: <strong class="cyan">CA2KHRBK…BVVXIYE</strong>
+          <button class="copy-btn" type="button" data-copy="CA2KHRBKBZZUZBFOGEPO6YUDFRDI4MV2ONKZ3SBMSYROIYFGHBVVXIYE">Copy ID</button>
+        </span>
+        <span class="pill pill-cyan" id="wasm-live-badge">WASM fe67cbcc…adbe</span>
+      </div>
+      <div class="muted mono" id="rpc-err-note" style="font-size:0.74rem">Direct browser RPC · soroban-testnet.stellar.org + horizon-testnet.stellar.org</div>
+    </section>
+
+    <!-- Live On-Chain Contract KPIs -->
+    <section class="kpi-grid" aria-label="Live On-Chain BastionGuard State">
+      <div class="card">
+        <div class="label">On-Chain Guarded Settlements</div>
+        <div class="kpi-val ok" id="kpi-settlements">—</div>
+        <div class="kpi-sub">Decoded live via Soroban <code>getLedgerEntries</code></div>
+      </div>
+      <div class="card">
+        <div class="label">Normalized Guarded Volume</div>
+        <div class="kpi-val cyan" id="kpi-volume">—</div>
+        <div class="kpi-sub">7-decimal USD accounting across USDC · EURC · USDT0</div>
+      </div>
+      <div class="card">
+        <div class="label">Agent Per-Call Spend Cap</div>
+        <div class="kpi-val" id="kpi-per-call">—</div>
+        <div class="kpi-sub">Hard Soroban cap (<code>Error #9 ExceedsPerCallCap</code>)</div>
+      </div>
+      <div class="card">
+        <div class="label">Rolling 24h Budget Usage</div>
+        <div class="kpi-val" id="kpi-daily">—</div>
+        <div class="bar-wrap"><div class="bar-fill" id="daily-bar"></div></div>
+        <div class="kpi-sub" id="daily-pct">Loading live AgentPolicy…</div>
+      </div>
+      <div class="card">
+        <div class="label">On-Chain Security Attestation</div>
+        <div class="kpi-val ok" id="kpi-attestation">—</div>
+        <div class="kpi-sub" id="kpi-attestation-sub">Loading live Attestation…</div>
+      </div>
+    </section>
+
+    <!-- Live Multi-Stablecoin Assets & Merchant SAC Balances -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Multi-Stablecoin SAC Vault &amp; FX Circuit Breaker</h2>
+          <div class="muted" style="font-size:0.82rem">Live <code>AssetConfig</code> storage read from Soroban RPC + live Merchant Testnet balances from Horizon (<code>GA4SJ5…LHUU</code>)</div>
+        </div>
+        <span class="pill pill-cyan">SEP-41 Token SACs</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>SAC Contract</th>
+              <th>USD FX Anchor</th>
+              <th>FX Max Dev Guard</th>
+              <th>Live Merchant Balance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="assets-tbody">
+            <tr><td colspan="6" class="muted">Querying Soroban RPC + Horizon…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All 8 Core Verified Stellar Testnet Receipts -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">8 Core Verified Stellar Testnet Transaction Receipts</h2>
+          <div class="muted" style="font-size:0.82rem">Every hash below is verified live in your browser against <code>horizon-testnet.stellar.org/transactions/:hash</code></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span id="verify-summary" class="muted mono" style="font-size:0.78rem">Verifying…</span>
+          <button class="btn-ghost" id="verify-all-btn" type="button">Re-Verify All Live</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Stage</th>
+              <th>Action &amp; Protocol Proof</th>
+              <th>Testnet Tx Hash</th>
+              <th>Ledger / UTC</th>
+              <th>Live Horizon Proof</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-tbody"></tbody>
+        </table>
+      </div>
+      <details class="details-toggle">
+        <summary>Show 8 additional policy, allowlist &amp; SAC configuration receipts (16 total Testnet txs)</summary>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>#</th><th>Configuration Operation</th><th>Testnet Tx Hash</th></tr></thead>
+            <tbody id="setup-receipts-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Interactive Pre-Pay Security Gate & settle_x402 Policy Simulator -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Interactive Pre-Pay Security Gate &amp; <code>settle_x402</code> Policy Simulator</h2>
+          <div class="muted" style="font-size:0.82rem">Calls live <code>api.shipbastion.com/v1/quick-score</code>, computes WebCrypto <code>SHA-256</code> domain hash, and runs the exact Rust guard checks from <code>lib.rs</code></div>
+        </div>
+        <span class="pill pill-cyan" id="sim-verdict">Ready</span>
+      </div>
+
+      <div class="preset-row">
+        <button class="chip" type="button" data-preset="valid-eurc">✓ Valid $0.05 EURC</button>
+        <button class="chip" type="button" data-preset="over-cap">✗ Over Per-Call Cap ($0.50 → #9)</button>
+        <button class="chip" type="button" data-preset="unattested">✗ Unattested Domain (evil.example → #11)</button>
+        <button class="chip" type="button" data-preset="replay">✗ Replayed payment_id (→ #15)</button>
+        <button class="chip" type="button" data-preset="fx-guard">✗ FX Deviation Shock (→ #17)</button>
+      </div>
+
+      <div class="sim-controls">
+        <div class="field">
+          <label for="sim-domain">Merchant Target Domain</label>
+          <input id="sim-domain" type="text" value="shipbastion.com" placeholder="e.g. shipbastion.com" />
+        </div>
+        <div class="field">
+          <label for="sim-asset">Settlement Asset</label>
+          <select id="sim-asset">
+            <option value="EURC" selected>EURC ($1.08 FX)</option>
+            <option value="USDC">USDC ($1.00 FX)</option>
+            <option value="USDT0">USDT0 ($1.00 FX)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sim-amount">Amount (USD)</label>
+          <input id="sim-amount" type="number" step="0.01" min="0.01" max="5" value="0.05" />
+        </div>
+        <button class="btn" id="sim-run-btn" type="button">Simulate Guard Gate</button>
+      </div>
+
+      <div class="two-col" style="margin-bottom:0">
+        <div>
+          <div class="label" style="margin-bottom:8px">Soroban <code>settle_x402</code> Execution Trace</div>
+          <div class="trace-list" id="sim-trace"></div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:8px">x402 v2 <code>PAYMENT-REQUIRED</code> &amp; Verdict Payload</div>
+          <pre id="sim-json">Running initial simulation…</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Walkthrough -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">3-Layer Architecture Walkthrough (Protocol 30 + x402 v2)</h2>
+          <div class="muted" style="font-size:0.82rem">How Bastion Orbit turns unsafe autonomous agent payments into cryptographically enforced, security-gated multi-stablecoin settlements</div>
+        </div>
+        <span class="pill pill-violet">Effects-Before-Interactions</span>
+      </div>
+      <div class="arch-box">
+        <svg viewBox="0 0 980 275" role="img" aria-label="Bastion Orbit 3-layer architecture flow diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+          </defs>
+
+          <!-- Boxes -->
+          <rect x="16" y="24" width="190" height="96" rx="10" fill="#0d1424" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="111" y="50" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="ui-monospace, monospace">1. AGENT CLIENT</text>
+          <text x="111" y="72" text-anchor="middle" fill="#e8eef9" font-size="12">Autonomous AI Agent</text>
+          <text x="111" y="92" text-anchor="middle" fill="#8ea1c2" font-size="11">src/cli.mjs · Node 22+</text>
+          <text x="111" y="109" text-anchor="middle" fill="#8ea1c2" font-size="10">Holds zero unconstrained funds</text>
+
+          <rect x="266" y="24" width="215" height="96" rx="10" fill="#0d1424" stroke="#a78bfa" stroke-width="1.5" />
+          <text x="373" y="50" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="700" font-family="ui-monospace, monospace">2. PRE-PAY ORACLE</text>
+          <text x="373" y="72" text-anchor="middle" fill="#e8eef9" font-size="12">ShipBastion Quick-Score</text>
+          <text x="373" y="92" text-anchor="middle" fill="#8ea1c2" font-size="11">TLS · CSP · Secrets · Crit=0</text>
+          <text x="373" y="109" text-anchor="middle" fill="#8ea1c2" font-size="10">record_attestation(domain_hash)</text>
+
+          <rect x="540" y="24" width="210" height="96" rx="10" fill="#0d1424" stroke="#10b981" stroke-width="1.5" />
+          <text x="645" y="50" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700" font-family="ui-monospace, monospace">3. BASTIONGUARD</text>
+          <text x="645" y="72" text-anchor="middle" fill="#e8eef9" font-size="12">Soroban Protocol 30 Vault</text>
+          <text x="645" y="92" text-anchor="middle" fill="#8ea1c2" font-size="11">Per-Call · 24h Cap · Allowlist</text>
+          <text x="645" y="109" text-anchor="middle" fill="#8ea1c2" font-size="10">FX Guard · 32B Replay Lock</text>
+
+          <rect x="802" y="24" width="162" height="96" rx="10" fill="#0d1424" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="883" y="50" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700" font-family="ui-monospace, monospace">4. SEP-41 SACs</text>
+          <text x="883" y="72" text-anchor="middle" fill="#e8eef9" font-size="12">USDC · EURC · USDT0</text>
+          <text x="883" y="92" text-anchor="middle" fill="#8ea1c2" font-size="11">transfer(vault → merchant)</text>
+          <text x="883" y="109" text-anchor="middle" fill="#8ea1c2" font-size="10">PolicySettledEvent</text>
+
+          <!-- Bottom x402 Server Box -->
+          <rect x="266" y="168" width="484" height="86" rx="10" fill="#0d1424" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="508" y="194" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="ui-monospace, monospace">5. X402 V2 GATEWAY &amp; TELEMETRY SERVER (src/server.mjs)</text>
+          <text x="508" y="216" text-anchor="middle" fill="#e8eef9" font-size="12">Issues HTTP 402 PAYMENT-REQUIRED (USDC/EURC/USDT0) · Verifies PolicySettledEvent via Soroban getTransaction</text>
+          <text x="508" y="236" text-anchor="middle" fill="#10b981" font-size="11">Returns HTTP 200 + PAYMENT-RESPONSE Receipt · Enforces HTTP 409 Anti-Replay Lock</text>
+
+          <!-- Arrows -->
+          <line x1="206" y1="72" x2="263" y2="72" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="481" y1="72" x2="537" y2="72" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="750" y1="72" x2="799" y2="72" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-ok)" />
+          <path d="M 111 120 L 111 211 L 263 211" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+          <text x="122" y="198" fill="#8ea1c2" font-size="10" font-family="ui-monospace, monospace">GET /api/x402 + PAYMENT-SIGNATURE</text>
+          <path d="M 883 120 L 883 211 L 753 211" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrow-ok)" />
+          <text x="760" y="198" fill="#10b981" font-size="10" font-family="ui-monospace, monospace">RPC Proof</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Live On-Chain Negative Checks + Test Matrix -->
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Verified On-Chain Policy Rejections</h2>
+          <span class="pill pill-err">3/3 Blocked Live</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Error</th><th>Attack / Policy Breach</th><th>Testnet RPC Output</th></tr></thead>
+            <tbody id="neg-checks-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Reproduce Locally in 60 Seconds</h2>
+          <span class="pill pill-ok">100% Tests Passing</span>
+        </div>
+        <pre># 1. Soroban Rust unit &amp; invariant tests (4/4 PASS)
+cargo test
+
+# 2. Oracle, x402 v2, server &amp; XDR tests (PASS)
+npm install &amp;&amp; npm test
+
+# 3. Compile Protocol-30 WASM binary
+stellar contract build
+
+# 4. Deploy fresh Testnet vault + Friendbot accounts
+npm run deploy:testnet
+
+# 5. Live E2E guarded EURC x402 unlock + 409 replay check
+npm run demo</pre>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="copy-btn" type="button" data-copy="git clone https://github.com/zColdWater/bastion-orbit-stellar.git &amp;&amp; cd bastion-orbit-stellar &amp;&amp; cargo test &amp;&amp; npm install &amp;&amp; npm test">Copy Full Test Command</button>
+          <span class="muted mono" style="font-size:0.74rem">Requires Rust wasm32v1-none + Node &gt;= 22</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contract Error Reference -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Complete Soroban <code>BastionGuard::Error</code> Reference (#1–#19)</h2>
+          <div class="muted" style="font-size:0.82rem">Every failure mode in <code>contracts/bastion-guard/src/lib.rs</code> maps to a deterministic <code>#[repr(u32)]</code> contract error</div>
+        </div>
+        <span class="pill pill-cyan">Zero Panics · Checked Math</span>
+      </div>
+      <div class="err-grid" id="errors-grid"></div>
+    </section>
+
+    <footer>
+      <div><strong>Bastion Orbit</strong> · Built for <strong>Stellar Hacks: Full Orbit</strong> · Protocol 30 (<code>soroban-sdk 30.0.0</code>)</div>
+      <div class="mono">Contract <code>CA2KHRBKBZZUZBFOGEPO6YUDFRDI4MV2ONKZ3SBMSYROIYFGHBVVXIYE</code> · MIT License</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
